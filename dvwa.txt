@@ -1,0 +1,398 @@
+
+╔══════════════════════════════════════════════════════════════════════╗
+║              PHANTOM AI — PENETRATION TEST REPORT                   ║
+╚══════════════════════════════════════════════════════════════════════╝
+  Target   : http://localhost:8080/login.php
+  Date     : 2026-05-26 15:17:13
+  Mode     : Aggressive
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Total : 54
+  CRITICAL: 0  HIGH: 2  MEDIUM: 2  LOW: 50
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ FINDINGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[01] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[02] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[03] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[04] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[05] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[06] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/robots.txt
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[07] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/robots.txt
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[08] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/robots.txt
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[09] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/robots.txt
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[10] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/robots.txt
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[11] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/.git/HEAD
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[12] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/.git/HEAD
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[13] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/.git/HEAD
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[14] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/.git/HEAD
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[15] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/.git/HEAD
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[16] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/admin
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[17] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/admin
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[18] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/admin
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[19] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/admin
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[20] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/admin
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[21] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/phpinfo.php
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[22] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/phpinfo.php
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[23] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/phpinfo.php
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[24] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/phpinfo.php
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[25] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/phpinfo.php
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[26] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/.env
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[27] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/.env
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[28] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/.env
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[29] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/.env
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[30] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/.env
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[31] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/backup.zip
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[32] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/backup.zip
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[33] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/backup.zip
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[34] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/backup.zip
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[35] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/backup.zip
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[36] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/wp-login.php
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[37] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/wp-login.php
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[38] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/wp-login.php
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[39] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/wp-login.php
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[40] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/wp-login.php
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[41] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/api/v1/users
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[42] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/api/v1/users
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[43] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/api/v1/users
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[44] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/api/v1/users
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[45] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/api/v1/users
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[46] LOW      | Missing Security Header: X-Frame-Options
+   URL      : http://localhost:8080/login.php/.htaccess
+   Desc     : Clickjacking protection missing
+   Evidence : Header X-Frame-Options absent from HTTP response
+   Fix      :
+             Add 'X-Frame-Options' to all HTTP responses.
+
+[47] LOW      | Missing Security Header: X-Content-Type-Options
+   URL      : http://localhost:8080/login.php/.htaccess
+   Desc     : MIME sniffing protection missing
+   Evidence : Header X-Content-Type-Options absent from HTTP response
+   Fix      :
+             Add 'X-Content-Type-Options' to all HTTP responses.
+
+[48] LOW      | Missing Security Header: Content-Security-Policy
+   URL      : http://localhost:8080/login.php/.htaccess
+   Desc     : CSP not set — XSS risk elevated
+   Evidence : Header Content-Security-Policy absent from HTTP response
+   Fix      :
+             Add 'Content-Security-Policy' to all HTTP responses.
+
+[49] LOW      | Missing Security Header: Strict-Transport-Security
+   URL      : http://localhost:8080/login.php/.htaccess
+   Desc     : HSTS not enforced
+   Evidence : Header Strict-Transport-Security absent from HTTP response
+   Fix      :
+             Add 'Strict-Transport-Security' to all HTTP responses.
+
+[50] LOW      | Server Version Disclosure
+   URL      : http://localhost:8080/login.php/.htaccess
+   Desc     : Server header reveals software version.
+   Evidence : Server: Apache/2.4.25 (Debian)
+   Fix      :
+             Remove or genericise the Server header.
+
+[51] MEDIUM   | Sensitive Path Exposed: /phpmyadmin
+   URL      : http://localhost:8080/login.php/phpmyadmin
+   Desc     : /phpmyadmin is publicly accessible.
+   Evidence : HTTP 200
+   Fix      :
+             Block access to /phpmyadmin in web server config.
+
+[52] HIGH     | Sensitive Path Exposed: /.git
+   URL      : http://localhost:8080/login.php/.git
+   Desc     : /.git is publicly accessible.
+   Evidence : HTTP 200
+   Fix      :
+             Block access to /.git in web server config.
+
+[53] HIGH     | Sensitive Path Exposed: /.env
+   URL      : http://localhost:8080/login.php/.env
+   Desc     : /.env is publicly accessible.
+   Evidence : HTTP 200
+   Fix      :
+             Block access to /.env in web server config.
+
+[54] MEDIUM   | Sensitive Path Exposed: /web.config
+   URL      : http://localhost:8080/login.php/web.config
+   Desc     : /web.config is publicly accessible.
+   Evidence : HTTP 200
+   Fix      :
+             Block access to /web.config in web server config.
+
+  Report generated: 2026-05-26 15:17:13
+  PHANTOM AI v1.0 — RESTRICTED
