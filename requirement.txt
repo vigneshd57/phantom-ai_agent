@@ -1,0 +1,3 @@
+Since your project mainly uses built-in Python libraries, you can simply write:
+
+No external dependencies required
